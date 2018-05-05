@@ -1,22 +1,37 @@
-# React Component Hierarchy with Wireframes 
-## Functional Component Hierarchy
+# React Component Hierarchy with Wireframes
+
+### Functional Component Hierarchy
 * Root
   * App
     * NavBar
-    * MainPage
+    * Page
     * Footer
 
-## NavBar
-* NavBar
-  * Components:
-  * SessionButtonsContainer + SessionButtons
-  * State: session
-<br>Note: All other components are rendered inside of MainPage
+### NavBar
+* NavBar (from left to right):
+  * Search Field + Submit Search BTN
+  * LOGO (doubling as Link to Homepage)
+  * When signed out:
+    * NewUserBTN + NewSessionBTN
+  * When signed in:
+    * SessionDestroyBTN
 
-## Chirps
-* ChirpIndexContainer + ChirpIndex
-  * Route: /#/dashboard
-  * State: chirps, users
+### Homepage
+* FeaturedAuthorsContainer + FeaturedAuthors
+  * Route: /#/
+  * State: authors
   * Components:
-    * ChirpIndexItem
-    * State: chirps[:id], users[:id]
+    * FeaturedAuthorItem
+    * State: authors[:id]
+* NewestPoemsContainer + NewestPoems
+  * Route: /#/
+  * State: poems, authors
+  * Components:
+    * poems[:id], poems[:created_at], author[:name]
+* TopPoemsContainer + TopPoems
+  * Route: /#/
+  * State: poems, authors
+  * Components:
+    * poems[:id], poems[:upvotes], authors[:name]
+
+### Author Page
