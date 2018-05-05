@@ -36,6 +36,8 @@
     * TopPoemsItem
       * State: poems[:id], poems[:upvotes], authors[:name]
 
+![Wire frame for homepage](https://github.com/atomicretro/enjambment/blob/master/wireframe_files/enjambment_wireframe_homepage.png)
+
 ### Author Page
 * AuthorBarContainer + AuthorBar
   * Route: /#/authors[:id]
@@ -59,6 +61,8 @@
   * Components:
     * AuthorsPoemsItem
       * State: authors[:id], poems[:name]
+
+![Wire frame for author page](https://github.com/atomicretro/enjambment/blob/master/wireframe_files/enjambment_wireframe_authorpage.png)
 
 ### Poem Page
 * AuthorBarContainer + AuthorBar
@@ -91,6 +95,8 @@
     * CommentItem
       * State: poems[:id], users[:id], users[:name], comments[:id], comments[:body], upvotes[number]
 
+![Wire frame for poem pages, no annotation sidebar](https://github.com/atomicretro/enjambment/blob/master/wireframe_files/enjambment_wireframe_poem.png)
+
 ### Poem Page with Annotations
 * AuthorBarContainer + AuthorBar
   * Route: /#/authors[:id]
@@ -114,3 +120,5 @@
   * Components:
     * CommentItem
       * State: poems[:id], users[:id], users[:name], comments[:id], comments[:body], upvotes[number]
+
+![Wire frame for poem pages, with annotation sidebar](https://github.com/atomicretro/enjambment/blob/master/wireframe_files/enjambment_wireframe_poem_annotated.png)
