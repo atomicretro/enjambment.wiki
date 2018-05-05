@@ -1,50 +1,85 @@
-```json
+```javascript
 {
   entities: {
-    chirps: {
+    poems: {
       1: {
         id: 1,
-        body: "bluebirds like blueberries",
+        title: "If"
+        body: "If you can keep your head...",
         authorId: 11,
-        likes: 12,
-        // currentUserLikes allows us to know whether to post or delete a user's like!
-        currentUserLikes: false
+        upvotes: 42,
+        // currentUsersVote allows us to know whether to allow a user to up or downvote (up, down, null)
+        currentUsersVote: null
       },
       2: {
         id: 2,
-        body: "bluebirds also like blue potatoes",
+        title: "pity this busy monster, manunkind"
+        body: "pity this busy monster, manunkind...",
         authorId: 25,
-        likes: 45,
-        currentUserLikes: true
-      },
-      3: {
-        id: 3,
-        body: "mayhaps I will sleep for the winter",
-        authorId: 25,
-        likes: 16,
-        currentUserLikes: true
+        upvotes: 45,
+        currentUsersVote: "up"
       }
     },
-    users: {
+    comments: {
+      32: {
+        id: 32,
+        body: "this poem be the BEES KNEES Y'ALL",
+        userId: "12",
+        parentPoemId: "1",
+        currentUsersVote: "up"
+      }, 
+      44: {
+        id: 44,
+        body: "ugh like why does anybody even like this trash",
+        userId: "99",
+        parentPoemId: "5",
+        currentUsersVote: "down"
+      }
+    },
+    annotations: {
+      122: {
+        id: 122,
+        body: "In this line the author is actually talking about grape jelly",
+        userId: "6",
+        parentPoemId: "7",
+        lineId: "21",
+        currentUsersVote: "down"
+      }, 
+      51: {
+        id: 51,
+        body: "Most people think the author's talking about a lover here, but it's really his dog",
+        userId: "2",
+        parentPoemId: "23",
+        lineId: "2",
+        currentUsersVote: "up"
+      }
+    },
+    authors: {
       11: {
         id: 11,
-        username: "blue_macaw",
-        imgUrl: "http://maxpixel.freegreatpicture.com/static/photo/1x/Wildlife-Tropical-Pet-Colorful-Macaw-Parrot-Bird-410144.jpg"
-      }
-      23: {
-        id: 23,
-        username: "blue_parakeet",
-        imgUrl: "https://cdn.pixabay.com/photo/2013/11/03/14/56/bird-204842_960_720.jpg"
+        name: "Rudyard Kipling",
+        birthDate: "December 30, 1865",
+        deathDate: "January 18, 1936",
+        bio: "A journalist, novelist, and poet...",
+        imgUrl: "blahblahblah"
       },
       25: {
         id: 25,
-        username: "blue_toucan",
-        imgUrl: "https://cdn.pixabay.com/photo/2015/10/01/16/43/toucan-967334_960_720.jpg"
-      },
-      57: {
-        id: 57,
-        username: "blue_hawk",
-        imgUrl: "https://cdn.pixabay.com/photo/2013/12/29/03/47/hawk-234999_960_720.jpg"
+        name: "E.E. Cummings",
+        birthDate: "October 14, 1894",
+        deathDate: "September 3, 1962",
+        bio: "Born in Masachussets...",
+        imgUrl: "blahblahblah"
+    users: {
+      11: {
+        id: 11,
+        username: "poem_fan_extraordinaire",
+        imgUrl: "blahblahblah"
+      }
+      23: {
+        id: 23,
+        username: "i_just_like_words",
+        imgUrl: "blahblahblah"
       }
     }
   },
@@ -53,7 +88,8 @@
   },
   errors: {
     login: ["Incorrect username/password combination"],
-    chirpForm: ["Chirp body cannot be blank"],
+    commentForm: ["Comment body cannot be blank"],
+    annotationForm: ["Annotation body cannot be blank"]
   },
   session: { id: 57 }
 ```
