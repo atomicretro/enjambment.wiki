@@ -22,16 +22,95 @@
   * State: authors
   * Components:
     * FeaturedAuthorItem
-    * State: authors[:id]
+      * State: authors[:id]
 * NewestPoemsContainer + NewestPoems
   * Route: /#/
   * State: poems, authors
   * Components:
-    * poems[:id], poems[:created_at], author[:name]
+    * NewestPoemsItem
+      * State: poems[:id], poems[:created_at], author[:name]
 * TopPoemsContainer + TopPoems
   * Route: /#/
   * State: poems, authors
   * Components:
-    * poems[:id], poems[:upvotes], authors[:name]
+    * TopPoemsItem
+      * State: poems[:id], poems[:upvotes], authors[:name]
 
 ### Author Page
+* AuthorBarContainer + AuthorBar
+  * Route: /#/authors[:id]
+  * State: authors
+  * Components:
+    * AuthorBarForegroundPic
+      * State: authors[:id], authors[:picture]
+    * AuthorBarBackgroundPic
+      * State: authors[:id], authors[:picture]
+* AuthorInfoContainer + AuthorInfo
+  * Route: /#/authors[:id]
+  * State: authors
+  * Components:
+    * AuthorNameItem
+      * State: authors[:id], authors[:name]
+    * AuthorInfoItem
+      * authors[:id], authors[:bio]
+* AuthorsPoemsContainer + AuthorsPoems
+  * Route: /#/authors[:id]
+  * State: authors, poems
+  * Components:
+    * AuthorsPoemsItem
+      * State: authors[:id], poems[:name]
+
+### Poem Page
+* AuthorBarContainer + AuthorBar
+  * Route: /#/authors[:id]
+  * State: authors, poems
+  * Components:
+    * AuthorBarForegroundPic
+      * State: authors[:id], authors[:picture]
+    * AuthorsBarInfo
+      * State: authors[:id], authors[:name], poems[:title]
+    * AuthorBarBackgroundPic
+      * State: authors[:id], authors[:picture]
+* PoemLyricsContainer + PoemLyrics
+  * Route: /#/poems[:id]
+  * State: poems[:id], poems[:lyrics], annotations[:poem_id], annotations[:line_id]
+*PoemInfoContainer + PoemInfo
+  * Route: /#/poem[:id]
+  * State: poems, authors
+  * Components:
+    * PoemInfoItem
+      * State: poems[:id], poems[:info]
+    * PoemInfoItemAddForm
+      * State: poems[:id], poems[:info]
+    *OtherPoemsItem
+      * State: authors[:id], poems[:id], poems[:title]
+*CommentsContainer + Comments
+  * Route: /#/poem[:id]
+  * State: poems, users, comments, upvotes
+  * Components:
+    * CommentItem
+      * State: poems[:id], users[:id], users[:name], comments[:id], comments[:body], upvotes[number]
+
+### Poem Page with Annotations
+* AuthorBarContainer + AuthorBar
+  * Route: /#/authors[:id]
+  * State: authors, poems
+  * Components:
+    * AuthorBarForegroundPic
+      * State: authors[:id], authors[:picture]
+    * AuthorsBarInfo
+      * State: authors[:id], authors[:name], poems[:title]
+    * AuthorBarBackgroundPic
+      * State: authors[:id], authors[:picture]
+* PoemLyricsContainer + PoemLyrics
+  * Route: /#/poems[:id]
+  * State: poems[:id], poems[:lyrics], annotations[:poem_id], annotations[:line_id]
+* AnnotationsContainer + Annotations
+  * Route: /#/poems[:id]/annotations[:id]
+  * State: poems[:id], annotations[:id], annotations[:body] upvotes[:number]
+*CommentsContainer + Comments
+  * Route: /#/poem[:id]
+  * State: poems, users, comments, upvotes
+  * Components:
+    * CommentItem
+      * State: poems[:id], users[:id], users[:name], comments[:id], comments[:body], upvotes[number]
