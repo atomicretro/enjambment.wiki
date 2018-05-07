@@ -7,6 +7,8 @@
         title: "If"
         body: "If you can keep your head...",
         authorId: 11,
+        annotationIds: [1, 2, 3, 4, 5],
+        commentIds: [12, 23, 34],
         upvotes: 42,
         // currentUsersVote allows us to know whether to allow a user to up or downvote (up, down, null)
         currentUsersVote: null
@@ -16,6 +18,8 @@
         title: "pity this busy monster, manunkind"
         body: "pity this busy monster, manunkind...",
         authorId: 25,
+        annotationIds: [6, 7, 8, 9],
+        commentIds: [45, 56, 67],
         upvotes: 45,
         currentUsersVote: "up"
       }
@@ -25,14 +29,16 @@
         id: 32,
         body: "this poem be the BEES KNEES Y'ALL",
         userId: "12",
-        parentPoemId: "1",
+        poemId: "1",
+        voteScore: 122,
         currentUsersVote: "up"
       }, 
       44: {
         id: 44,
         body: "ugh like why does anybody even like this trash",
         userId: "99",
-        parentPoemId: "5",
+        poemId: "5",
+        voteScore: 22,
         currentUsersVote: "down"
       }
     },
@@ -43,6 +49,7 @@
         userId: "6",
         parentPoemId: "7",
         lineId: "21",
+        voteScore: 6,
         currentUsersVote: "down"
       }, 
       51: {
@@ -51,6 +58,7 @@
         userId: "2",
         parentPoemId: "23",
         lineId: "2",
+        voteScore: 67,
         currentUsersVote: "up"
       }
     },
@@ -61,7 +69,8 @@
         birthDate: "December 30, 1865",
         deathDate: "January 18, 1936",
         bio: "A journalist, novelist, and poet...",
-        imgUrl: "blahblahblah"
+        poemIds: [32, 43, 54],
+        //imgUrl: "blahblahblah"
       },
       25: {
         id: 25,
@@ -69,17 +78,18 @@
         birthDate: "October 14, 1894",
         deathDate: "September 3, 1962",
         bio: "Born in Masachussets...",
-        imgUrl: "blahblahblah"
+        poemIds: [68, 75, 46],
+        //imgUrl: "blahblahblah"
     users: {
       11: {
         id: 11,
         username: "poem_fan_extraordinaire",
-        imgUrl: "blahblahblah"
+        //imgUrl: "blahblahblah"
       }
-      23: {
-        id: 23,
+      57: {
+        id: 57,
         username: "i_just_like_words",
-        imgUrl: "blahblahblah"
+        //imgUrl: "blahblahblah"
       }
     }
   },
