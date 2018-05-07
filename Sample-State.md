@@ -29,7 +29,8 @@
         id: 32,
         body: "this poem be the BEES KNEES Y'ALL",
         userId: "12",
-        poemId: "1",
+        commentableId: "1",
+        commentableType: "poem",
         voteScore: 122,
         currentUsersVote: "up"
       }, 
@@ -37,7 +38,8 @@
         id: 44,
         body: "ugh like why does anybody even like this trash",
         userId: "99",
-        poemId: "5",
+        commentableId: "4",
+        commentableType: "annotation",
         voteScore: 22,
         currentUsersVote: "down"
       }
