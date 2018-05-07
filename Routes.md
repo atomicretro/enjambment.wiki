@@ -26,6 +26,7 @@ GET / StaticPagesController#root
 * POST /api/annotations/:id/upvote - upvote a annotations
 * DELETE /api/annotations/:id/upvote - un-upvote a annotations
 
+----
 * POST /api/poems/:id/downvote - downvote a poem
 * DELETE /api/poems/:id/downvote - un-downvote a poem
 * POST /api/comments/:id/downvote - downvote a comment
