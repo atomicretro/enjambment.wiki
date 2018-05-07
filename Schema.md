@@ -32,9 +32,6 @@
   </tr>
 </table>
 
-* index on username, unique: true
-* index on session_token, unique: true
-
 ## poems
 <table style="width:100%">
   <tr>
@@ -69,8 +66,6 @@
   </tr>
 </table>
 
-* index on title, user_id
-
 ## comments
 <table style="width:100%">
   <tr>
@@ -94,13 +89,21 @@
     <td>not null, indexed, foreign key</td>
   </tr>
   <tr>
+    <td>commentable_id</td>
+    <td>integer</td> 
+    <td>not null, polymorphic, indexed, foreign key</td>
+  </tr>
+  <tr>
+    <td>commentable_type</td>
+    <td>string</td> 
+    <td>not null, options: poem || annotation</td>
+  </tr>
+  <tr>
     <td>timestamps</td>
     <td>datetime</td> 
     <td>not null</td>
   </tr>
 </table>
-
-* index on user_id
 
 ## annotations
 <table style="width:100%">
@@ -130,9 +133,14 @@
     <td>not null, indexed, foreign key</td>
   </tr>
   <tr>
-    <td>line_id</td>
+    <td>starting_character</td>
     <td>integer</td> 
-    <td>not null, indexed, foreign key</td>
+    <td>not null, indexed</td>
+  </tr>
+  <tr>
+    <td>ending_character</td>
+    <td>integer</td> 
+    <td>not null, indexed</td>
   </tr>
   <tr>
     <td>timestamps</td>
@@ -140,8 +148,6 @@
     <td>not null</td>
   </tr>
 </table>
-
-* index on user_id, poem_id, line_id
 
 ## authors
 <table style="width:100%">
@@ -163,17 +169,17 @@
   <tr>
     <td>birth_date</td>
     <td>datetime</td> 
-    <td>not null</td>
+    <td>n/a</td>
   </tr>
   <tr>
     <td>death_date</td>
     <td>datetime</td> 
-    <td>not null</td>
+    <td>n/a</td>
   </tr>
   <tr>
     <td>picture_url</td>
     <td>string</td> 
-    <td>not null</td>
+    <td>n/a</td>
   </tr>
   <tr>
     <td>timestamps</td>
@@ -182,9 +188,7 @@
   </tr>
 </table>
 
-* index on name
-
-## upvotes
+## votes
 <table style="width:100%">
   <tr>
     <th>column name</th>
@@ -197,7 +201,7 @@
     <td>not null, primary key</td>
   </tr>
   <tr>
-    <td>number</td>
+    <td>score</td>
     <td>integer</td> 
     <td>not null, indexed</td>
   </tr>
@@ -207,16 +211,20 @@
     <td>not null, indexed, foreign key</td>
   </tr>
   <tr>
-    <td>comment_id</td>
+    <td>votable_id</td>
     <td>integer</td> 
-    <td>not null, indexed, foreign key</td>
+    <td>not null, polymorphic, indexed, foreign key</td>
+  </tr>
+  <tr>
+    <td>votable_type</td>
+    <td>string</td> 
+    <td>not null, options: poem || comment || annotation</td>
   </tr>
   <tr>
     <td>timestamps</td>
     <td>datetime</td> 
     <td>not null</td>
   </tr>
-</table>
 
-* index on user_id, number, comment_id
-* comment_id may refer to both comments and annotations
+* validates user_id, uniqueness: { scope: [id, votable_id] }
+</table>
