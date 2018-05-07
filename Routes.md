@@ -7,31 +7,36 @@ GET / StaticPagesController#root
 * POST /api/session - log in
 * DELETE /api/session - log out
 ### poems
-* GET /api/poems - returns relevant poems (filtered by data / params)
+* GET /api/poems/top (or newest, etc.) - returns relevant poems
+  * OR: GET /api/poems?top (or newest, etc.)
 * GET /api/poems/:id - returns poem
 * POST /api/poems - creates a poem
 * PATCH /api/poems/:id - edits a poem
 * DELETE /api/poems/:id - removes a poem
 ### comments
-* GET /api/poems[:id]/comments - returns all comments for a poem
 * POST /api/poems[:id]/comments - creates a new comment on the poem
 ### annotations
-* GET /api/poems[:id]/annotation/:id - returns specific annotation
-* POST /api/poems[:id]/annotations - creates a new comment on the poem
+* GET /api/annotation/:id - returns specific annotation
+* POST /api/annotations - creates a new annotation
 ### upvotes
 * POST /api/poems/:id/upvote - upvote a poem
-* POST /api/poems/:id/comment/:id/upvote - upvote a comment
-* POST /api/poems/:id/annotation/:id/upvote - upvote an annotation
-* How does one do downvotes???
+* DELETE /api/poems/:id/upvote - un-upvote a poem
+* POST /api/comments/:id/upvote - upvote a comment
+* DELETE /api/comments/:id/upvote - un-upvote a comment
+* POST /api/annotations/:id/upvote - upvote a annotations
+* DELETE /api/annotations/:id/upvote - un-upvote a annotations
+
+* POST /api/poems/:id/downvote - downvote a poem
+* DELETE /api/poems/:id/downvote - un-downvote a poem
+* POST /api/comments/:id/downvote - downvote a comment
+* DELETE /api/comments/:id/downvote - un-downvote a comment
+* POST /api/annotations/:id/downvote - downvote a annotations
+* DELETE /api/annotations/:id/downvote - un-downvote a annotations
 
 ## Frontend Routes
 * / - home page
-* /login
-* /signup
 * /authors/:id - author show
 * /authors/new - create an author
 * /poems/new - create a poem
 * /poems/id - poem show
-* /poems/id/edit - edit poem
 * /poems/id/annotation/id - annotation show
-* /poems/id/annotation/new - create annotation
