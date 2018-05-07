@@ -225,6 +225,6 @@
     <td>datetime</td> 
     <td>not null</td>
   </tr>
+</table>
 
 * validates user_id, uniqueness: { scope: [id, votable_id] }
-</table>
