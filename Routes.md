@@ -39,5 +39,5 @@ GET / StaticPagesController#root
 * /authors/:id - author show
 * /authors/new - create an author
 * /poems/new - create a poem
-* /poems/id - poem show
-* /poems/id/annotation/id - annotation show
+* /poems/:id - poem show
+* /poems/:id/annotation/id - annotation show
